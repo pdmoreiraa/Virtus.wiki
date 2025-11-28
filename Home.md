@@ -1,5 +1,4 @@
 # Bem vindo(a) a wiki do e-commerce Virtus!
-## Aqui você vai se orientar sobre tudo do nosso projeto.
 
 ***
 
