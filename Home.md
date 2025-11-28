@@ -1,7 +1,5 @@
 # Bem vindo(a) a wiki do e-commerce Virtus!
 
-***
-
 ### Sobre o projeto:
 
 O sistema e-commerce conta com diversas funcionalidades cobrindo todas as possibilidades para garantir um sistema completo, funcional e interativo para o usuário. Possui animações e acessibilidades visuais proporcionando uma experiência intuitiva para as pessoas destinadas ao uso com muita comodidade.
