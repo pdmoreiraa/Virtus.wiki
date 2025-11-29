@@ -1,5 +1,14 @@
 # Bem vindo(a) a wiki do e-commerce Virtus!
 
+### Alunos:
+
+Eduardo Kenji Oka Choji
+Isabella Alves Ferreira
+João Lucas Pereira Maciel
+Jõao Roberto Piccolo Santos
+Leonardo dos Santos Pessanha
+Pedro Henrique Moreira Silva
+
 ### Sobre o projeto:
 
 O sistema e-commerce conta com diversas funcionalidades cobrindo todas as possibilidades para garantir um sistema completo, funcional e interativo para o usuário. Possui animações e acessibilidades visuais proporcionando uma experiência intuitiva para as pessoas destinadas ao uso com muita comodidade.
