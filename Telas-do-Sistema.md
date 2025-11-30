@@ -345,7 +345,47 @@ Esse é o menu caso um administrador esteja logado no sistema. Ele conta com op�
 
 
 ---
-### 15 – Gerenciar Produtos
+### 15 – Gerenciar Pedidos Admin
+<img alt="Captura de tela 2025-11-30 145941" src="https://github.com/user-attachments/assets/bc5aeda3-3ade-4744-ba84-33b0b44f96ff" />
+
+Aqui temos a tela de vizualizar todos os pedidos de todos os usuários.
+
+<img width="895" height="575" alt="image" src="https://github.com/user-attachments/assets/4e5495dd-631e-4c96-a7f8-ad98812a8e04" />
+
+
+No código da view ela conta com um loop foreach para exibir todos os pedidos de todos os usuários, além de um botão para ver detalhes do pedido.
+
+<img alt="image" src="https://github.com/user-attachments/assets/81550045-7f77-41a9-a105-7427341d2eed" />
+
+Na controller ele realiza a chamada do método ObterTodosPedidospara que apareça todos os pedidos de todos os usuários.
+
+<img alt="image" src="https://github.com/user-attachments/assets/859eaf3e-b77d-400d-892a-488d72de2c1c" />
+<img alt="image" src="https://github.com/user-attachments/assets/5e27a6eb-9280-47da-be26-2ffb43c6bf6e" />
+
+No repository ele conta com dois selects, um para trazer todas as informações do pedido e do usuário e o outro para obter todos os itens e produtos.
+
+<img alt="Captura de tela 2025-11-30 145924" src="https://github.com/user-attachments/assets/0e408891-263d-4714-8694-b99d93135e90" />
+
+Aqui temos a tela de ver o pedido feito pelo usuário, nela contém tudo relacionado ao pedido além das informações do próprio usuário e o status do andamento do pedido.
+
+<img width="931" height="636" alt="image" src="https://github.com/user-attachments/assets/828f8a75-0b86-4e59-9985-b4ed74f7d989" />
+<img width="677" height="312" alt="image" src="https://github.com/user-attachments/assets/db2abefa-7218-4c92-8557-673e3f920c91" />
+<img width="631" height="451" alt="image" src="https://github.com/user-attachments/assets/0c4761d8-6f89-477f-9b5f-b49821cb9802" />
+
+
+O código possui 3 partes, uma para exibir informações do pedido, outra para informações do cliente e por fim a exibição dos produtos adquiridos.
+
+<img alt="image" src="https://github.com/user-attachments/assets/324a45ae-dcc4-45be-891b-11d64cb45c53" />
+
+Na controller ela apenas chama um método do repository para obter o pedido através do id.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f9a2cec6-29c1-48b0-9c99-2f642086ccbd" />
+<img alt="image" src="https://github.com/user-attachments/assets/63b8263e-703a-4f56-a1be-c6176ba3cd6f" />
+
+Esse método é dividido em duas partes, primeiro ele traz todas as informações relacionadas ao pedido através desse select que conta com todas as tabelas necessárias e após isso faz outro select para trazer os itens correspondentes ao pedido.
+
+---
+### 16 – Gerenciar Produtos
 <img alt="Captura de tela 2025-11-30 145745" src="https://github.com/user-attachments/assets/c5d50957-7e9c-4937-972d-0c1be32cb822" />
 
 Aqui temos a tela de gerenciamento de produtos, os quais aparecem através de um loop e o administrador possui a função de editar, excluir ou adicionar um novo produto.
