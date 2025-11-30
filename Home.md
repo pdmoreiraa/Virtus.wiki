@@ -14,6 +14,7 @@ Leonardo dos Santos Pessanha
 
 Pedro Henrique Moreira Silva
 
+---
 
 ### Sobre o projeto:
 
