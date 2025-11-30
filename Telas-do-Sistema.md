@@ -345,8 +345,68 @@ Na controller tem exatamente um método para trazer esses produtos ordenados, em
 
 No repository está o método ProdutosOrdenados que organiza eles através de um select em conjunto com a tabela tbPrdImagem.
 
+
+---
 <img alt="Captura de tela 2025-11-30 145816" src="https://github.com/user-attachments/assets/ba04695d-8911-4bbc-a964-39b73cbb8db2" />
 
-Ao clicar em criar produto o sistema te redireciona para essa view que contém um formulário completo extremamente facilitado pensando na rapidez e agilidade de adicionar os produtos no sistema
+Ao clicar em criar produto o sistema te redireciona para essa view que contém um formulário completo extremamente facilitado pensando na rapidez e agilidade de adicionar os produtos no sistema.
+
+<img alt="image" src="https://github.com/user-attachments/assets/1c43ef29-4e61-4c1a-87ad-a936db0195d3" />
+
+Esse é o código do formulário e ele conta com diversos campos de select com as opções prontas somente pro administrador escolher.
 
 
+<img alt="image" src="https://github.com/user-attachments/assets/aa90f1d8-ad18-4ce4-a9dc-f5b1cf1fa824" />
+
+Na controller ele possui um foreach pensando na inserção de imagens, já que elas podem ser inseridas através de upload no sistema, esses comandos basicamente definem o destino da imagem a partir da url dela, que seria o "nome" da imagem. Após isso ele aciona o método AdicionarProduto para que eles sejam enviados para o banco de dados.
+
+<img alt="image" src="https://github.com/user-attachments/assets/aefd8085-9cbe-42f5-93b6-91492705996a" />
+<img width="412" height="303" alt="image" src="https://github.com/user-attachments/assets/f67ef09e-5bd2-4b86-a093-07aa1963abda" />
+
+No repository, o método realiza 3 inserções, na tbProduto com as informações do produto, na tbPrdImagem com as imagens, e na tbEstoque. Isso só se torna possível através do atributo chave ProdutoId, onde as tabelas conseguem se conectar e armazenar as informações do produto de forma organizada.
+
+---
+
+
+<img alt="Captura de tela 2025-11-30 145838" src="https://github.com/user-attachments/assets/4a8b059d-67b0-4ad1-82cd-3d9edb51d770" />
+
+Aqui temos a tela de editar o produto, funciona da mesma forma que  de criar, porém ela já se encontra com as informações preenchidas e o usuário tem a opção de alterar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/1a0d220c-4a3b-4439-83d7-05aa3c8283bf" />
+
+Esse é o código do formulário e o que permite visualizar as informações que já foram salvas é justamente o name="", que traz as informações do banco.
+
+<img alt="image" src="https://github.com/user-attachments/assets/05a51452-1189-472e-9347-12d6ecf41a2c" />
+
+A controller possui duas partes, primeiro ela traz as informações do produto através do método ProdutosPorId, para que seja exibido ao usuário.
+
+<img alt="image" src="https://github.com/user-attachments/assets/898617e4-2a34-4f25-b53f-ae474e6499ca" />
+
+Esse método consiste exatamente em fazer um select para trazer essas informações do produto, tanto da tbProduto quanto da tbPrdImagem e tbEstoque, a partir do id do produto.
+
+<img width="620" height="655" alt="image" src="https://github.com/user-attachments/assets/5eeeaf02-ce96-41eb-8272-47039459637d" />
+
+Na segunda parte ele realiza um método de update, que vai exatamente nessas informações salvas e apenas alterar elas, no caso nome e etc. Além de novamente possuir um foreach com comandos para inserir mais imagens do produto no sistema.
+
+<img alt="image" src="https://github.com/user-attachments/assets/643e12e1-2ee4-4e93-b5e6-833dfdb702ff" />
+<img width="626" height="353" alt="image" src="https://github.com/user-attachments/assets/d78a9680-e12d-4609-92cd-ca902bf5514f" />
+
+
+Esse método realiza um update na tabela tbProduto e na tabela tbPrdImagem, e se caso a imagem não existir ainda, realiza uma inserção na tabela tbPrdImagem. A mesma coisa acontece com a tabela tbEstoque.
+
+---
+<img alt="Captura de tela 2025-11-30 145855" src="https://github.com/user-attachments/assets/301a04ef-8fe9-4cd0-9416-55e32765ceb4" />
+
+Por fim temos o botão de deletar o produto, que exibe essa caixa para confirmar se realmente deseja fazer isso.
+
+<img alt="image" src="https://github.com/user-attachments/assets/3d3532ec-1c12-4e7c-9f34-b6295df1f8de" />
+
+Esse é o código dele e o botão está dentro de um form post, para que seja enviado dados ao servidor.
+
+<img alt="image" src="https://github.com/user-attachments/assets/6b540398-30b3-4a5b-a7ba-4edd35f7e18e" />
+
+Na controller a partir de um HttpPost ele busca o produto em questão através do método ProdutosPorId citado anteriormente e se tudo estiver certo realiza a remoção das imagens no sistema. Após isso aciona o método DeletarProduto, para apagar todos os registros relacionados a aquele produto.
+
+<img alt="image" src="https://github.com/user-attachments/assets/1894d0b3-2c60-40c8-9dd7-668efdcabfb8" />
+
+O que permite a simplicidade nesse método de remoção é o fato das tabelas relacionadas possuírem a regra CASCADE no banco de dados, onde ela define as tabelas de imagem e estoque como filhas, e se caso o registro da tabela pai "tbProduto" for apagado, apaga elas também.
