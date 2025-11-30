@@ -319,3 +319,9 @@ Aqui ele apenas faz um select na tabela de usuários a partir de uma cláusula w
 
 
 
+---
+### 14 – Menu Admin
+<img alt="menu-admin" src="https://github.com/user-attachments/assets/6149293f-54e5-4973-9f8e-c749e0f92412" />
+
+Esse é o menu caso um administrador esteja logado no sistema. Ele conta com opções como Produtos e Pedidos, para gerenciá-los.
+
