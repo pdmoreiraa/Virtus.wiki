@@ -260,6 +260,23 @@ a partir da verificação de sessão de usuário, é possível identificar o tip
 
 ---
 ### 11 – Pedido do Usuário
+
+<img alt="Captura de tela 2025-11-30 150014" src="https://github.com/user-attachments/assets/cd29658a-c6b6-4e9b-82c2-31a6885e1816" />
+
+Aqui temos a tela de vizualizar todos os pedidos da sua conta.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e021fd9d-1fe2-4ed8-9642-ff7b559a87b7" />
+
+No código da view ela conta com um loop foreach para exibir todos os pedidos do usuário, além de um botão para ver detalhes do pedido.
+
+<img alt="image" src="https://github.com/user-attachments/assets/7d4033be-b7cc-4504-a1bf-ffcdbd0c31d4" />
+
+Na controller ele verifica se o usuário está logado e confere seu id para realizar a chamada do método ObterPedidosDoUsuario para que apareça todos os pedidos relacionados aquele usuário.
+
+<img alt="image" src="https://github.com/user-attachments/assets/53242650-483a-4e12-a7e9-ed39de90d4a4" />
+
+No repository ele conta com dois selects, um para trazer todas as informações do pedido e o outro para listar todos os pedidos do usuário.
+
 <img alt="tela-usuario pedido" src="https://github.com/user-attachments/assets/4b59678e-9721-4dd2-b6e6-a78e89000687" />
 
 Aqui temos a tela de ver o pedido feito pelo usuário, nela contém tudo relacionado ao pedido além de status para que ele veja o andamento do pedido.
