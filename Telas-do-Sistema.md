@@ -111,43 +111,217 @@ Aqui temos a controller que possui as Session.String, e nela consguimos guardar 
 
 Com o usuário logado conseguimos visualizar o subtotal dos itens e aparece a opção de finalizar a compra.
 
+<img alt="image" src="https://github.com/user-attachments/assets/ece08e31-c99c-4708-b66a-12a093903e0b" />
+
+No código ele apenas verifica se o usuário está logado a partir da Session.String que foi definida anteriormente e fornece as opções de finalizar caso esteja. Ao clicar em finalizar o usuário é levado para a view correspondente.
 
 
+---
+### 7 – Finalizar Pedido
 <img alt="tela-finalizar" src="https://github.com/user-attachments/assets/a760211c-0196-451b-b6c7-2f5956241691" />
 
+Aqui está a tela de finalizar o pedido, nela tem como adicionar endereços e cartões através de modais, que serão mostrados posteriormente. Também conta com a possibilidade de finalizar seu pedido com pix.
 
+<img alt="image" src="https://github.com/user-attachments/assets/9e1e8412-1e19-484b-b2cc-71f2b96b3cdc" />
+
+Na controller ele carrega as informações do usuário através da Session.String para garantir que ele esteja logado e lista tanto os endereços quanto os cartões caso o usuário já tenha essas informações salvas em sua conta.
+
+
+---
 <img alt="form-endereco" src="https://github.com/user-attachments/assets/2be76f37-6734-4d2a-9f3d-d1fa954747bf" />
 
+Esse é o modal de endereço, ele é basicamente um formulário flutuante que evita do usuário ser redirecionado para uma tela de adicionar endereço, isso deixa a experiência mais intuitiva.
 
+<img alt="image" src="https://github.com/user-attachments/assets/f0f5aee5-6fa9-4667-8a64-e679f11348c5" />
+
+Ele funciona da mesma forma de outros formulários, porém ele é possível a partir do framework bootstrap, que permite criá-lo. Cada campo possui a mesma sequência, o que muda é somente o value e o name, para que ele chegue no lugar certo no banco de dados.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c487fe07-cded-44c8-8402-4919b6021d02" />
+<img alt="image" src="https://github.com/user-attachments/assets/7134f90d-c8f4-4d17-9e38-9c4dadb5b3e3" />
+
+Na controller há o método HttpPost para salvar esse endereço, além disso ele chama o repository para salvar o endereço no banco de dados:
+
+<img alt="image" src="https://github.com/user-attachments/assets/61d2afd5-3d14-44f2-9f78-37d8e7dcbd09" />
+
+Ele realiza um insert na tabela tbEndereco e vincula com o usuário a partir do atributo UsuarioId.
+
+---
 <img alt="form-cartao" src="https://github.com/user-attachments/assets/ffcfa8ae-eaff-407b-a3bb-df4db55c72bd" />
 
+Esse modal funciona da mesma forma que o anterior.
 
+<img alt="image" src="https://github.com/user-attachments/assets/30b04018-0e88-482b-8258-3c7aa95056c8" />
+
+Esse é o modal em si e todos os campos possuem a mesma sequência, o que muda é o name e value para chegar certo no banco de dados.
+
+<img width="754" height="635" alt="image" src="https://github.com/user-attachments/assets/d3092ea3-9a33-413e-96ae-282ac1d1be34" />
+<img width="737" height="493" alt="image" src="https://github.com/user-attachments/assets/37f0e2dc-6138-44ac-a5b4-68e98eb2c03e" />
+
+Na controller há o método httpPost além de chamar o repository para salvar o cartão:
+
+<img width="602" height="135" alt="image" src="https://github.com/user-attachments/assets/c54c0eef-1c36-46d8-a903-3425db0a0cee" />
+
+Ele realiza um insert na tabela tbCartao e vincula com o usuário a partir do atributo UsuarioId.
+
+---
 <img alt="tela-finalizar-preenchida" src="https://github.com/user-attachments/assets/cdf36021-fc51-4359-92f4-cae40592af12" />
 
+Aqui está a tela de finalizar pedido preenchida contendo endereço e cartão.
 
+<img alt="image" src="https://github.com/user-attachments/assets/a7ba3f2d-ab72-41a5-8091-bb4f032f643d" />
+
+A tela toda está dentro de um form post, que permite enviar esses dados para o sistema. Tanto o endereço quanto os métodos de pagamento são selecionáveis e são essenciais para finalizar o pedido. Acima está apenas a parte da direita que informa subtotal, frete, valor total e desconto no pix, além do botão de "usar esse método de pagamento" que verifica as informações para prosseguir.
+
+<img alt="image" src="https://github.com/user-attachments/assets/449442ca-14d4-4ca1-aced-fc751989a0df" />
+
+Nessa primeira parte da controller ela verifica se tudo está devidamente certo, verifica se o usuário está logado, verifica se há um endereço selecionado e se foi selecionado um método de pagamento. Além disso obtém os itens do carrinho novamente para que ele possa ser armazenado nos dados do pedido no banco de dados.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e8c2060a-ce75-47a5-b15f-4b64dde2b646" />
+
+Em seguida ele calcula os valores dos itens e verifica se caso o método de pagamento for cartão ele deve definir o id dele no pedido. Depois ele cria uma instância da classe Pedido, no caso um novo objeto Pedido na memória.
+
+<img width="558" height="512" alt="image" src="https://github.com/user-attachments/assets/29be69be-c221-4ec2-b982-7fb21c6bce4d" />
+
+Por fim, se tudo estiver correto ele adiciona o novo pedido no banco de dados através do método AdicionarPedido:
+
+<img alt="image" src="https://github.com/user-attachments/assets/4048e687-d424-42b2-981e-e99ea91a2a52" />
+
+Aqui o insert é realizado tanto na tabela tbPedido quanto na tabela tbItemPedido, que armazena os itens do pedido separadamente. O foreach serve para repetir esse insert na tabela tbItemPedido se tiver mais de um item.
+
+
+---
+### 8 – Finalizar Pedido Pix
 <img alt="tela-finalizar-pix" src="https://github.com/user-attachments/assets/9fb2cb59-973e-4148-bf15-6d7255857bb6" />
 
+A tela ficará dessa forma se tudo estiver correto e se o método pix estiver selecionado.
+
+<img width="926" height="250" alt="image" src="https://github.com/user-attachments/assets/60648393-52b3-4e80-ab76-068be927bfaa" />
+
+No código ele apenas possui um input que permite selecioná-lo e nele há o valor "pix", o que ajuda o sistema identificar o método de pagamento selecionado.
 
 <img alt="tela-pix" src="https://github.com/user-attachments/assets/cb160e65-f0af-4058-a937-705fa11a8cee" />
 
+Essa é a tela de pagamento do pix, nela possui o valor, qr code e código pix.
 
+<img alt="image" src="https://github.com/user-attachments/assets/b6ca286e-4519-4aba-a88e-b6304e2c5489" />
+<img alt="image" src="https://github.com/user-attachments/assets/03ca9df2-d48c-4046-90c8-ce642d279a9a" />
+
+No código ele apenas apresenta algumas informações através da model e no final possui um form post para enviar as informações.
+
+<img alt="image" src="https://github.com/user-attachments/assets/24fcc85d-766f-4bf2-9c8a-44e0e5907992" />
+
+Na controller ele carrega todas as informações para garantir que funcione normalmente e também passa a instância da classe Carrinho.
+
+
+<img width="550" height="624" alt="image" src="https://github.com/user-attachments/assets/e830c61f-cec0-4bc5-8dda-ef675601be14" />
+
+Já no método HttpPost ele apenas muda o status do pedido quando o usuário clica em "Já realizei o pagamento" e redireciona para a view Index da HomeController.
+
+
+---
+### 9 – Finalizar Pedido Cartão
 <img alt="tela-finalizar-cartao" src="https://github.com/user-attachments/assets/3c401e77-7842-4ba0-8185-5c2a5ecc2621" />
 
+Se caso for selecionado o método de cartão, o usuário poderá definir a quantidade de parcelas.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e1060c9b-f584-4c9f-9b23-77028e6bec5b" />
+<img alt="image" src="https://github.com/user-attachments/assets/c492938e-38b2-4505-b42c-c1414f276950" />
+
+Nesse bloco é onde aparece todos os cartões salvos, além da div oculta de parcelas, que aparece só quando o cartão é selecionado.
 
 <img alt="tela-cartao" src="https://github.com/user-attachments/assets/341dd36a-9621-4506-b102-94607dd3095a" />
 
+Essa é a tela de pagamento do cartão, nela possui o número do pedido, valor e quantidade de parcelas.
 
+<img alt="image" src="https://github.com/user-attachments/assets/ef486bb7-9ae5-4edf-a6ce-ae22922bcd8b" />
+
+No código ele traz informações através da model e um botão HttpPost de confirmação.
+
+<img alt="image" src="https://github.com/user-attachments/assets/ad369f86-3e66-47e1-8619-9b6c7b5cb8ed" />
+
+Na controller ele também carrega as informações de sessão para garantir que tudo esteja certo.
+
+<img width="519" height="470" alt="image" src="https://github.com/user-attachments/assets/80dc4a1a-868a-4d95-9d27-4b451412b50e" />
+
+Nesse método httpPost ele apenas altera o status do pedido.
+
+
+---
+### 10 – Menu do Usuário
 <img alt="menu-usuario" src="https://github.com/user-attachments/assets/2ca36a78-9fa5-4670-be2f-b2cdb2bd4969" />
 
+Aqui o usuário tem a opção de ver seus pedidos, seu perfil ou fazer logout.
 
+
+<img alt="image" src="https://github.com/user-attachments/assets/7df27016-e00e-461a-9ffa-2981a251f138" />
+
+a partir da verificação de sessão de usuário, é possível identificar o tipo dele, seja administrador ou usuário normal, que é o caso e fornece as opções correspondentes.
+
+
+---
+### 11 – Pedido do Usuário
 <img alt="tela-usuario pedido" src="https://github.com/user-attachments/assets/4b59678e-9721-4dd2-b6e6-a78e89000687" />
 
+Aqui temos a tela de ver o pedido feito pelo usuário, nela contém tudo relacionado ao pedido além de status para que ele veja o andamento do pedido.
 
+<img alt="image" src="https://github.com/user-attachments/assets/b657d7d9-db3b-4e6b-993a-dda9f0eae65e" />
+<img alt="image" src="https://github.com/user-attachments/assets/e39cae3d-b4cb-40b0-a4a0-0d380472a03d" />
+
+No código todas as informações são trazidas da model e ele conta com um loop foreach para mostrar todos itens do pedido.
+
+<img width="397" height="178" alt="image" src="https://github.com/user-attachments/assets/efe9c405-be18-47b3-a69e-8257e2765b4b" />
+
+Na controller ela apenas chama um método do repository para obter o pedido através do id.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f9a2cec6-29c1-48b0-9c99-2f642086ccbd" />
+<img alt="image" src="https://github.com/user-attachments/assets/63b8263e-703a-4f56-a1be-c6176ba3cd6f" />
+
+Esse método é dividido em duas partes, primeiro ele traz todas as informações relacionadas ao pedido através desse select que conta com todas as tabelas necessárias e após isso faz outro select para trazer os itens correspondentes ao pedido.
+
+
+---
+### 12 – Perfil do Usuário
 <img alt="tela-usuario-perfil" src="https://github.com/user-attachments/assets/1654b81a-b898-4692-a352-ac1518e1017c" />
 
+Aqui é onde o usuário pode visualizar e editar todas as suas informações.
 
+<img alt="image" src="https://github.com/user-attachments/assets/5b2c3491-a799-4b77-9a29-141f12f46c65" />
+
+Ele segue a lógica para todas as informações e o que muda é apenas o @Model, que você insere o atributo desejado.
+
+<img alt="image" src="https://github.com/user-attachments/assets/47a7d51f-52fc-49a1-8c18-5d4602d3f213" />
+
+Na controller apenas carrega as informações do usuário através do método ObterPorId.
+
+<img width="539" height="108" alt="image" src="https://github.com/user-attachments/assets/942013da-08f8-4340-a2f5-7a6969d4a5cb" />
+
+Esse é o método que seleciona o usuário a partir do id de sessão dele.
+
+
+
+---
+### 13 – Login
 <img alt="tela-login" src="https://github.com/user-attachments/assets/1ce7781b-1d24-4fda-b7d9-a4315dbe5a37" />
 
+Aqui é a tela de login caso o usuário já seja cadastrado no sistema. Ele deve apenas inserir seu email e senha para logar no site.
 
+<img alt="image" src="https://github.com/user-attachments/assets/b6a9fcca-2611-4e30-b566-86540892aeba" />
+
+Essa é a estrutura da view de login.
+
+<img alt="image" src="https://github.com/user-attachments/assets/de34f979-4608-4b0a-afe9-95779774b151" />
+
+Na controller há o método ObterPorEmailESenha, que justamente verifica se o usuário já existe no sistema ou se seu email e senha estão corretos.
+
+<img alt="image" src="https://github.com/user-attachments/assets/8eb18ce4-213c-409f-a3dc-9dd2f4d2afc6" />
+
+Aqui ele apenas faz um select na tabela de usuários a partir de uma cláusula where que verifica se tanto o email quanto a senha estão corretos.
+
+
+
+---
+### 14 – Menu Admin
 <img alt="menu-admin" src="https://github.com/user-attachments/assets/6149293f-54e5-4973-9f8e-c749e0f92412" />
+
+Esse é o menu caso um administrador esteja logado no sistema. Ele conta com opções como Produtos e Pedidos, para gerenciá-los.
 
