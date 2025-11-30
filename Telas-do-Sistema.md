@@ -324,3 +324,29 @@ Aqui ele apenas faz um select na tabela de usuários a partir de uma cláusula w
 <img alt="menu-admin" src="https://github.com/user-attachments/assets/6149293f-54e5-4973-9f8e-c749e0f92412" />
 
 Esse é o menu caso um administrador esteja logado no sistema. Ele conta com opções como Produtos e Pedidos, para gerenciá-los.
+
+
+
+---
+### 15 – Gerenciar Produtos
+<img alt="Captura de tela 2025-11-30 145745" src="https://github.com/user-attachments/assets/c5d50957-7e9c-4937-972d-0c1be32cb822" />
+
+Aqui temos a tela de gerenciamento de produtos, os quais aparecem através de um loop e o administrador possui a função de editar, excluir ou adicionar um novo produto.
+
+<img alt="image" src="https://github.com/user-attachments/assets/0ee52ab4-5207-4146-8921-36a1e834f137" />
+
+No código da view também possuímos a funcionalidade de ordenar a partir dos atributos, no caso, nome, esporte, marca e etc. Como dtio anteriormente os produtos aparecem através de um loop foreach.
+
+<img alt="image" src="https://github.com/user-attachments/assets/bc858c3c-2352-4d63-bbb0-ca0be998af30" />
+
+Na controller tem exatamente um método para trazer esses produtos ordenados, em seguida uma funcionalidade de pesquisa e as funções de ordenação dentro de um switch case, onde está as opções de ordenar por nome, marca, categoria, tipo, esporte, preço, cor, data ou id.
+
+<img alt="image" src="https://github.com/user-attachments/assets/3e78a334-e3d0-4870-91dc-08238aa107ae" />
+
+No repository está o método ProdutosOrdenados que organiza eles através de um select em conjunto com a tabela tbPrdImagem.
+
+<img alt="Captura de tela 2025-11-30 145816" src="https://github.com/user-attachments/assets/ba04695d-8911-4bbc-a964-39b73cbb8db2" />
+
+Ao clicar em criar produto o sistema te redireciona para essa view que contém um formulário completo extremamente facilitado pensando na rapidez e agilidade de adicionar os produtos no sistema
+
+
